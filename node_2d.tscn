@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cxlqbu82h16sx"]
+
+[ext_resource type="Script" uid="uid://udmqrsdw3dk7" path="res://node_2d.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://dbkxt76pcr5g2" path="res://mysignal.gd" id="2_0e48y"]
+
+[node name="Node2D" type="Node2D" unique_id=118508326]
+script = ExtResource("1_wtcfe")
+
+[node name="Button" type="Button" parent="." unique_id=486159564]
+offset_left = 766.1871
+offset_top = 156.00642
+offset_right = 1037.6271
+offset_bottom = 250.60175
+rotation = 0.009738852
+scale = Vector2(0.8377147, 1.0318453)
+text = "press
+"
+
+[node name="mysignal" type="Button" parent="." unique_id=307400235]
+offset_left = 201.0
+offset_top = 414.0
+offset_right = 419.0
+offset_bottom = 531.0
+text = "mysignal
+"
+script = ExtResource("2_0e48y")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
