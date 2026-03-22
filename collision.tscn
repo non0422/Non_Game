@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://n8ttrka63vb2"]
+
+[ext_resource type="Texture2D" uid="uid://b52wulfq5g8r0" path="res://icon.svg" id="1_m0q3j"]
+[ext_resource type="Script" uid="uid://rlyr0ng644en" path="res://character_body_2d.gd" id="2_dpong"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpong"]
+size = Vector2(44, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fq0p"]
+size = Vector2(35.135925, 30.005928)
+
+[node name="Node2D" type="Node2D" unique_id=391936202]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=312786650]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1080604368]
+position = Vector2(530, 209)
+shape = SubResource("RectangleShape2D_dpong")
+
+[node name="Icon" type="Sprite2D" parent="RigidBody2D" unique_id=620394526]
+position = Vector2(530, 208.49998)
+scale = Vector2(0.375, 0.3671875)
+texture = ExtResource("1_m0q3j")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1645429446]
+script = ExtResource("2_dpong")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1138555888]
+position = Vector2(395.60703, 404.46487)
+rotation = 3.1415925
+scale = Vector2(1.2807391, -1.566357)
+shape = SubResource("RectangleShape2D_3fq0p")
+
+[node name="Icon" type="Sprite2D" parent="CharacterBody2D" unique_id=1592644918]
+position = Vector2(396.10706, 403.96487)
+scale = Vector2(0.39229748, 0.40570122)
+texture = ExtResource("1_m0q3j")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1457414660]
+position = Vector2(96, 524)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=918265807]
+position = Vector2(0, -19)
+polygon = PackedVector2Array(-7, 89, 83, 116, 792, 116, 915, 25, 947, -98, 748, -38, 537, 24, 277, 14, 119, -20, 22, -74, -69, -160, -73, -7)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=2104864875]
+position = Vector2(-9.000004, 1)
+scale = Vector2(1.0129611, 1)
+color = Color(0.5137255, 0.5058824, 0.85882354, 1)
+polygon = PackedVector2Array(4, 71, 84.899605, 95, 289.25098, 101, 782, 97, 908, 6, 940, -115, 751, -54, 548, 4, 278, -7, 147, -32, 30, -93, -62, -185, -63, -28)
+uv = PackedVector2Array(148, -31, 199, -28, 227, -31, 222.5, -6, 162.5, 0, 115, -4.5, 75, -16)
