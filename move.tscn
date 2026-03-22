@@ -3,20 +3,42 @@
 [ext_resource type="Texture2D" uid="uid://b52wulfq5g8r0" path="res://icon.svg" id="1_fkhx8"]
 [ext_resource type="Script" uid="uid://cosh6r6maoqea" path="res://move.gd" id="2_lcuul"]
 [ext_resource type="Script" uid="uid://cktgxnof6esk7" path="res://line_2d.gd" id="3_lcuul"]
+[ext_resource type="Script" uid="uid://dxsko50ayk2pw" path="res://path_follow_2d.gd" id="4_7w0et"]
 
 [sub_resource type="Curve" id="Curve_lcuul"]
 _data = [Vector2(0.035460994, 0.011570334), 0.0, 0.043370698, 0, 0, Vector2(0.9964539, 1), 1.0558218, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="Curve2D" id="Curve2D_a3dyd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 161, 324, 0, 0, 0, 0, 368, 208, 0, 0, 0, 0, 547, 411, 0, 0, 0, 0, 764, 273, 0, 0, 0, 0, 909, 309, 0, 0, 0, 0, 1083, 339, 0, 0, 0, 0, 1017, 549, 0, 0, 0, 0, 655, 638, 0, 0, 0, 0, 444, 543, 0, 0, 0, 0, 327, 425, 0, 0, 0, 0, 274, 151, 0, 0, 0, 0, 305, 37, 0, 0, 0, 0, 719, 74, 0, 0, 0, 0, 916, 151)
+}
+point_count = 14
+
 [node name="Node2D" type="Node2D" unique_id=1268777166]
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=122706983]
-position = Vector2(476, 313)
+position = Vector2(161, 324)
+rotation = -0.5107825
 texture = ExtResource("1_fkhx8")
-script = ExtResource("2_lcuul")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=22283976]
 width = 100.0
 width_curve = SubResource("Curve_lcuul")
 default_color = Color(0.8514999, 0.19, 1, 1)
 script = ExtResource("3_lcuul")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=139241386]
+remote_path = NodePath("../Icon")
+script = ExtResource("2_lcuul")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=2078836196]
+curve = SubResource("Curve2D_a3dyd")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=363789566]
+position = Vector2(161, 324)
+rotation = -0.5107825
+script = ExtResource("4_7w0et")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Path2D/PathFollow2D" unique_id=90005878]
+remote_path = NodePath("../../../Icon")
